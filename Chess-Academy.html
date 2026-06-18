@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♟️ Chess Academy • Learn Chess in One Hour</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500&amp;display=swap');
+        
+        :root {
+            --light-square: #f0d9b5;
+            --dark-square: #b58863;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: #1a1a1a;
+            color: #f4f4f4;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #1a1a1a, #2c2c2c);
+            border-bottom: 4px solid #b58863;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f0d9b5;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #f4f4f4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #f0d9b5;
+        }
+        
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2rem 3rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #f0d9b5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 500px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: #b58863;
+            color: #1a1a1a;
+            padding: 1rem 2.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            background: #f0d9b5;
+        }
+        
+        .hero-board {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section-header {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #b58863;
+            margin: 1rem auto;
+            border-radius: 9999px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .piece-card {
+            background: #2c2c2c;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .piece-card:hover {
+            transform: translateY(-8px);
+            border-color: #f0d9b5;
+        }
+        
+        .piece-symbol {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+            line-height: 1;
+        }
+        
+        .chessboard-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .board-wrapper {
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .chessboard {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 520px;
+            height: 520px;
+            border: 12px solid #3a2f1f;
+            background: #3a2f1f;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .square {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            position: relative;
+            cursor: grab;
+            user-select: none;
+        }
+        
+        .square.light {
+            background-color: #f0d9b5;
+        }
+        
+        .square.dark {
+            background-color: #b58863;
+        }
+        
+        .square .piece {
+            transition: transform 0.2s;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+        
+        .square.white .piece { color: #f8f1e3; }
+        .square.black .piece { color: #1f1f1f; }
+        
+        .square.highlight {
+            position: relative;
+        }
+        
+        .square.highlight::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(100, 255, 100, 0.4) 30%, transparent 70%);
+            pointer-events: none;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .square:hover {
+            filter: brightness(1.1);
+        }
+        
+        .labels-ranks {
+            position: absolute;
+            left: -28px;
+            top: 12px;
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f0d9b5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .labels-files {
+            position: absolute;
+            bottom: -32px;
+            left: 12px;
+            width: 520px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f0d9b5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            background: #3a2f1f;
+            color: #f0d9b5;
+            border: 2px solid #b58863;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #b58863;
+            color: #1a1a1a;
+        }
+        
+        .demo-btn {
+            background: #2c2c2c;
+            color: #f0d9b5;
+        }
+        
+        .demo-btn.active {
+            background: #b58863;
+            color: #1a1a1a;
+        }
+        
+        .quiz-container {
+            background: #2c2c2c;
+            padding: 3rem;
+            border-radius: 24px;
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option {
+            padding: 1rem;
+            background: #3a2f1f;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: #b58863;
+            color: #1a1a1a;
+        }
+        
+        .option.selected {
+            background: #f0d9b5;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+        
+        footer {
+            background: #111;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 4px solid #b58863;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .chessboard {
+                width: 340px;
+                height: 340px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <header>
+        <nav>
+            <div class="logo">
+                ♟️ <span>Chess Academy</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#intro">Intro</a></li>
+                <li><a href="#board">The Board</a></li>
+                <li><a href="#pieces">Pieces</a></li>
+                <li><a href="#special">Special Moves</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+            
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="background: #b58863; color: #1a1a1a; padding: 8px 16px; border-radius: 9999px; font-size: 0.9rem; font-weight: 600;">
+                    Free Tutorial
+                </div>
+                <button onclick="toggleMobileMenu()" class="mobile-menu" style="background:none;border:none;color:#f0d9b5;font-size:1.8rem;cursor:pointer;">
+                    ☰
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile menu -->
+        <div id="mobileMenu" style="display:none; background:#2c2c2c; padding:1rem; text-align:center;">
+            <a href="#intro" onclick="toggleMobileMenu()" style="display:block; padding:1rem; color:#f4f4f4; text-decoration:none;">Intro</a>
+            <a href="#board" onclick="toggleMobileMenu()" style="display:block; padding:1rem; color:#f4f4f4; text-decoration:none;">The Board</a>
+            <a href="#pieces" onclick="toggleMobileMenu()" style="display:block; padding:1rem; color:#f4f4f4; text-decoration:none;">Pieces</a>
+            <a href="#special" onclick="toggleMobileMenu()" style="display:block; padding:1rem; color:#f4f4f4; text-decoration:none;">Special Moves</a>
+            <a href="#practice" onclick="toggleMobileMenu()" style="display:block; padding:1rem; color:#f4f4f4; text-decoration:none;">Practice Board</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" style="display:block; padding:1rem; color:#f4f4f4; text-decoration:none;">Take the Quiz</a>
+        </div>
+    </header>
+    
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Master Chess.<br>From Zero to Hero.</h1>
+            <div class="subtitle">Interactive single-file tutorial</div>
+            <p>Learn the complete rules, piece movements, special moves, tactics, and strategies — all in one beautiful HTML page. No downloads. No sign-ups. Just play and learn.</p>
+            
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                <button onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})" class="cta-button">
+                    <span>🚀 Start Interactive Practice</span>
+                </button>
+                <button onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})" 
+                        style="background:transparent; border:2px solid #f0d9b5; color:#f0d9b5; padding:1rem 2rem; border-radius:9999px; font-weight:600;">
+                    Test Your Knowledge →
+                </button>
+            </div>
+            
+            <div style="margin-top:2rem; display:flex; gap:2rem; align-items:center; font-size:0.95rem; opacity:0.8;">
+                <div>✅ 100% Offline</div>
+                <div>✅ Drag &amp; drop pieces</div>
+                <div>✅ Real chess notation</div>
+                <div>♟️ 8 interactive boards</div>
+            </div>
+        </div>
+        
+        <!-- Hero mini board -->
+        <div class="hero-board">
+            <div class="board-wrapper">
+                <div id="heroBoard" class="chessboard" style="width:320px;height:320px;font-size:2rem;"></div>
+                <div class="labels-ranks" style="height:320px;left:-22px;top:8px;">
+                    <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+                </div>
+                <div class="labels-files" style="width:320px;bottom:-26px;">
+                    <div>a</div><div>b</div><div>c</div><div>d</div><div>e</div><div>f</div><div>g</div><div>h</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- INTRO -->
+    <section id="intro">
+        <h2 class="section-header">What is Chess?</h2>
+        <div style="max-width:800px;margin:0 auto;text-align:center;font-size:1.25rem;">
+            Chess is a two-player strategy game played on an 8×8 board. 
+            The goal is simple: <strong>checkmate</strong> your opponent's king — attack it so it cannot escape.
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1100px;margin:3rem auto 0;">
+            <div style="background:#2c2c2c;padding:2rem;border-radius:20px;text-align:center;">
+                <div style="font-size:3rem;margin-bottom:1rem;">♟️</div>
+                <h3>16 pieces each</h3>
+                <p>1 King • 1 Queen • 2 Rooks • 2 Bishops • 2 Knights • 8 Pawns</p>
+            </div>
+            <div style="background:#2c2c2c;padding:2rem;border-radius:20px;text-align:center;">
+                <div style="font-size:3rem;margin-bottom:1rem;">🏆</div>
+                <h3>White moves first</h3>
+                <p>Players alternate turns. You must move one piece per turn.</p>
+            </div>
+            <div style="background:#2c2c2c;padding:2rem;border-radius:20px;text-align:center;">
+                <div style="font-size:3rem;margin-bottom:1rem;">♚</div>
+                <h3>Checkmate wins</h3>
+                <p>King is in check and has no legal move to escape.</p>
+            </div>
+        </div>
+        
+        <p style="text-align:center;margin-top:2rem;max-width:700px;margin-left:auto;margin-right:auto;font-size:1.1rem;">
+            Chess improves memory, concentration, creativity, and problem-solving. 
+            Over 600 million people play worldwide!
+        </p>
+    </section>
+    
+    <!-- THE BOARD -->
+    <section id="board" style="background:#222;">
+        <h2 class="section-header">The Chessboard</h2>
+        <div style="max-width:700px;margin:0 auto;text-align:center;">
+            <p style="font-size:1.3rem;margin-bottom:1.5rem;">An 8×8 grid with 64 alternating squares. Files are labeled <strong>a–h</strong> (left to right). Ranks are numbered <strong>1–8</strong> (bottom to top for White).</p>
+            
+            <div class="chessboard-container">
+                <div class="board-wrapper">
+                    <div id="setupBoard" class="chessboard"></div>
+                    <div class="labels-ranks">
+                        <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+                    </div>
+                    <div class="labels-files">
+                        <div>a</div><div>b</div><div>c</div><div>d</div><div>e</div><div>f</div><div>g</div><div>h</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top:1.5rem;font-style:italic;">White always plays from the bottom (ranks 1 &amp; 2). Black plays from the top (ranks 7 &amp; 8).</p>
+            
+            <div style="margin-top:2rem;background:#3a2f1f;color:#f0d9b5;padding:1.5rem;border-radius:16px;max-width:600px;margin-left:auto;margin-right:auto;">
+                <strong>Algebraic notation example:</strong> e4 means move to file e, rank 4.<br>
+                Captures are marked with × (e.g., Bxe5). Check is +.
+            </div>
+        </div>
+    </section>
+    
+    <!-- PIECES -->
+    <section id="pieces">
+        <h2 class="section-header">The Pieces &amp; How They Move</h2>
+        
+        <div class="card-grid">
+            <!-- King -->
+            <div class="piece-card">
+                <span class="piece-symbol">♔</span>
+                <h3>King <span style="font-size:0.9rem;font-weight:400;">(♚ black)</span></h3>
+                <p><strong>Value:</strong> Priceless</p>
+                <p style="margin:1rem 0;">Moves one square in any direction. The most important piece — protect it at all costs!</p>
+                <div style="font-size:0.9rem;background:#1a1a1a;padding:8px 16px;border-radius:9999px;display:inline-block;">Cannot move into check</div>
+            </div>
+            
+            <!-- Queen -->
+            <div class="piece-card">
+                <span class="piece-symbol">♕</span>
+                <h3>Queen <span style="font-size:0.9rem;font-weight:400;">(♛ black)</span></h3>
+                <p><strong>Value:</strong> 9 points</p>
+                <p style="margin:1rem 0;">The most powerful piece. Moves any number of squares vertically, horizontally, or diagonally.</p>
+            </div>
+            
+            <!-- Rook -->
+            <div class="piece-card">
+                <span class="piece-symbol">♖</span>
+                <h3>Rook <span style="font-size:0.9rem;font-weight:400;">(♜ black)</span></h3>
+                <p><strong>Value:</strong> 5 points</p>
+                <p style="margin:1rem 0;">Moves any number of squares vertically or horizontally (along ranks &amp; files).</p>
+            </div>
+            
+            <!-- Bishop -->
+            <div class="piece-card">
+                <span class="piece-symbol">♗</span>
+                <h3>Bishop <span style="font-size:0.9rem;font-weight:400;">(♝ black)</span></h3>
+                <p><strong>Value:</strong> 3 points</p>
+                <p style="margin:1rem 0;">Moves any number of squares diagonally. Each bishop stays on one color for the entire game.</p>
+            </div>
+            
+            <!-- Knight -->
+            <div class="piece-card">
+                <span class="piece-symbol">♘</span>
+                <h3>Knight <span style="font-size:0.9rem;font-weight:400;">(♞ black)</span></h3>
+                <p><strong>Value:</strong> 3 points</p>
+                <p style="margin:1rem 0;">Moves in an “L” shape: two squares in one direction and then one square perpendicular. Only piece that can jump over others.</p>
+            </div>
+            
+            <!-- Pawn -->
+            <div class="piece-card">
+                <span class="piece-symbol">♙</span>
+                <h3>Pawn <span style="font-size:0.9rem;font-weight:400;">(♟ black)</span></h3>
+                <p><strong>Value:</strong> 1 point</p>
+                <p style="margin:1rem 0;">Moves forward one square (or two on its first move). Captures diagonally. Can promote when reaching the opposite end.</p>
+            </div>
+        </div>
+        
+        <p style="text-align:center;margin-top:3rem;font-size:1.1rem;color:#f0d9b5;">💡 Tip: Try moving these pieces yourself on the big practice board below!</p>
+    </section>
+    
+    <!-- SPECIAL MOVES -->
+    <section id="special" style="background:#222;">
+        <h2 class="section-header">Special Moves</h2>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:2rem;max-width:1200px;margin:0 auto;">
+            
+            <!-- Castling -->
+            <div style="background:#2c2c2c;border-radius:24px;padding:2rem;">
+                <h3 style="font-size:1.6rem;margin-bottom:1rem;">♟️ Castling (King safety)</h3>
+                <p>Move your king two squares toward a rook, then the rook jumps to the other side of the king. You can only castle once per game and only if:</p>
+                <ul style="margin:1rem 0;padding-left:1.5rem;">
+                    <li>Neither the king nor rook has moved</li>
+                    <li>No pieces between them</li>
+                    <li>King is not in check</li>
+                </ul>
+                <button onclick="demoCastling()" class="btn" style="width:100%;">See Castling Demo on Board</button>
+            </div>
+            
+            <!-- En Passant -->
+            <div style="background:#2c2c2c;border-radius:24px;padding:2rem;">
+                <h3 style="font-size:1.6rem;margin-bottom:1rem;">♟️ En Passant (Pawn capture)</h3>
+                <p>When an opponent’s pawn moves two squares forward and lands beside your pawn, you can capture it “in passing” as if it had only moved one square. Must be done immediately.</p>
+                <button onclick="demoEnPassant()" class="btn" style="width:100%;">See En Passant Demo</button>
+            </div>
+            
+            <!-- Promotion -->
+            <div style="background:#2c2c2c;border-radius:24px;padding:2rem;">
+                <h3 style="font-size:1.6rem;margin-bottom:1rem;">♟️ Pawn Promotion</h3>
+                <p>When a pawn reaches the opposite side of the board (8th rank for White, 1st for Black), it must promote to a Queen, Rook, Bishop, or Knight — usually a Queen.</p>
+                <button onclick="demoPromotion()" class="btn" style="width:100%;">See Promotion Demo</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PRACTICE BOARD -->
+    <section id="practice">
+        <h2 class="section-header">Interactive Practice Board</h2>
+        <p style="text-align:center;margin-bottom:1.5rem;max-width:700px;margin-left:auto;margin-right:auto;">
+            Drag and drop pieces anywhere. Experiment freely! (Real games follow the movement rules above.)
+        </p>
+        
+        <div class="chessboard-container">
+            <div class="board-wrapper">
+                <div id="practiceBoard" class="chessboard"></div>
+                <div class="labels-ranks">
+                    <div>8</div><div>7</div><div>6</div><div>5</div><div>4</div><div>3</div><div>2</div><div>1</div>
+                </div>
+                <div class="labels-files">
+                    <div>a</div><div>b</div><div>c</div><div>d</div><div>e</div><div>f</div><div>g</div><div>h</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="resetToStartingPosition()" class="btn">♟️ Reset to Starting Position</button>
+            <button onclick="clearBoard()" class="btn">🧹 Clear Board</button>
+            <button onclick="loadKingDemo()" class="demo-btn btn">King Demo</button>
+            <button onclick="loadQueenDemo()" class="demo-btn btn">Queen Demo</button>
+            <button onclick="loadKnightDemo()" class="demo-btn btn">Knight Demo</button>
+            <button onclick="undoLastMove()" class="btn">↩️ Undo Last Move</button>
+        </div>
+        
+        <div style="text-align:center;margin-top:1rem;font-size:0.9rem;opacity:0.7;">
+            Current turn: <span id="turnIndicator" style="background:#f0d9b5;color:#1a1a1a;padding:2px 12px;border-radius:9999px;font-weight:700;">WHITE</span>
+        </div>
+    </section>
+    
+    <!-- QUIZ -->
+    <section id="quiz">
+        <h2 class="section-header">Test Your Knowledge</h2>
+        <div class="quiz-container" id="quizContainer">
+            <div id="quizIntro">
+                <h3 style="text-align:center;margin-bottom:1.5rem;">Ready to become a chess master?</h3>
+                <p style="text-align:center;margin-bottom:2rem;">Answer 8 quick questions. 100% correct = Official Chess Academy Certificate (in your mind)!</p>
+                <button onclick="startQuiz()" style="display:block;margin:0 auto;background:#b58863;color:#1a1a1a;padding:1rem 3rem;border-radius:9999px;font-size:1.3rem;font-weight:700;">Start Quiz →</button>
+            </div>
+            
+            <div id="quizContent" style="display:none;">
+                <div id="questionText" style="font-size:1.4rem;margin-bottom:2rem;min-height:80px;"></div>
+                <div id="optionsContainer" class="options"></div>
+                
+                <div style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;">
+                    <div id="progress" style="font-weight:600;">Question <span id="qNum">1</span>/8</div>
+                    <button onclick="nextQuestion()" id="nextBtn" style="display:none;background:#b58863;color:#1a1a1a;padding:12px 32px;border:none;border-radius:9999px;">Next Question →</button>
+                </div>
+            </div>
+            
+            <div id="quizResults" style="display:none;text-align:center;">
+                <h2 id="scoreHeader" style="font-size:3rem;margin-bottom:1rem;"></h2>
+                <p id="resultText" style="font-size:1.4rem;margin-bottom:2rem;"></p>
+                <button onclick="restartQuiz()" class="btn" style="font-size:1.2rem;">Try Again</button>
+                <button onclick="window.location.reload()" style="margin-left:1rem;background:transparent;border:2px solid #f0d9b5;color:#f0d9b5;padding:1rem 2rem;border-radius:9999px;">Back to Tutorial</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <p style="font-size:2rem;margin-bottom:1rem;">♟️ You now know chess!</p>
+        <p style="max-width:600px;margin:0 auto 2rem;">This entire website is a single HTML file. Save it and practice offline anytime. Built as a complete interactive chess tutorial.</p>
+        <p style="opacity:0.6;font-size:0.9rem;">Made with ❤️ for chess lovers • Drag, drop, learn, repeat</p>
+    </footer>
+    
+    <script>
+        // Global board state (row 0 = rank 8, row 7 = rank 1)
+        let boardState = Array(8).fill().map(() => Array(8).fill(null))
+        let practiceBoardEl = null
+        let moveHistory = []
+        
+        // Unicode pieces
+        const STARTING_POSITION = [
+            ['♜','♞','♝','♛','♚','♝','♞','♜'], // rank 8
+            ['♟','♟','♟','♟','♟','♟','♟','♟'],
+            [null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null],
+            ['♙','♙','♙','♙','♙','♙','♙','♙'], // rank 2
+            ['♖','♘','♗','♕','♔','♗','♘','♖']  // rank 1
+        ]
+        
+        // Helper: is white piece?
+        function isWhitePiece(piece) {
+            if (!piece) return false
+            const code = piece.codePointAt(0)
+            return code >= 0x2654 && code <= 0x2659
+        }
+        
+        // Render any board
+        function renderBoard(containerId, state) {
+            const container = document.getElementById(containerId)
+            if (!container) return
+            container.innerHTML = ''
+            
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const square = document.createElement('div')
+                    square.className = `square ${(row + col) % 2 === 0 ? 'light' : 'dark'}`
+                    square.dataset.row = row
+                    square.dataset.col = col
+                    
+                    const piece = state[row][col]
+                    if (piece) {
+                        const pieceEl = document.createElement('span')
+                        pieceEl.className = `piece ${isWhitePiece(piece) ? 'white' : 'black'}`
+                        pieceEl.textContent = piece
+                        square.appendChild(pieceEl)
+                        square.draggable = true
+                    }
+                    
+                    container.appendChild(square)
+                }
+            }
+            
+            // Attach drag & drop only to practice board
+            if (containerId === 'practiceBoard') {
+                attachDragAndDrop(container)
+            }
+            
+            return container
+        }
+        
+        // Drag & Drop for practice board
+        function attachDragAndDrop(boardEl) {
+            boardEl.addEventListener('dragstart', function(e) {
+                const square = e.target.closest('.square')
+                if (!square || !square.querySelector('.piece')) return
+                
+                e.dataTransfer.setData('text/plain', JSON.stringify({
+                    fromRow: parseInt(square.dataset.row),
+                    fromCol: parseInt(square.dataset.col)
+                }))
+                square.style.opacity = '0.4'
+            })
+            
+            boardEl.addEventListener('dragend', function(e) {
+                const square = e.target.closest('.square')
+                if (square) square.style.opacity = '1'
+            })
+            
+            boardEl.addEventListener('dragover', function(e) {
+                e.preventDefault()
+            })
+            
+            boardEl.addEventListener('drop', function(e) {
+                e.preventDefault()
+                const data = JSON.parse(e.dataTransfer.getData('text/plain'))
+                const toSquare = e.target.closest('.square')
+                if (!toSquare) return
+                
+                const fromRow = data.fromRow
+                const fromCol = data.fromCol
+                const toRow = parseInt(toSquare.dataset.row)
+                const toCol = parseInt(toSquare.dataset.col)
+                
+                // Record move for undo
+                const captured = boardState[toRow][toCol]
+                moveHistory.push({
+                    fromRow, fromCol,
+                    toRow, toCol,
+                    movedPiece: boardState[fromRow][fromCol],
+                    capturedPiece: captured
+                })
+                
+                // Perform the move
+                boardState[toRow][toCol] = boardState[fromRow][fromCol]
+                boardState[fromRow][fromCol] = null
+                
+                // Re-render
+                renderBoard('practiceBoard', boardState)
+            })
+        }
+        
+        // Reset practice board to starting position
+        function resetToStartingPosition() {
+            boardState = STARTING_POSITION.map(row => [...row])
+            moveHistory = []
+            renderBoard('practiceBoard', boardState)
+            document.getElementById('turnIndicator').textContent = 'WHITE'
+        }
+        
+        function clearBoard() {
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            moveHistory = []
+            renderBoard('practiceBoard', boardState)
+        }
+        
+        function undoLastMove() {
+            if (moveHistory.length === 0) return
+            const last = moveHistory.pop()
+            boardState[last.fromRow][last.fromCol] = last.movedPiece
+            boardState[last.toRow][last.toCol] = last.capturedPiece
+            renderBoard('practiceBoard', boardState)
+        }
+        
+        // Demo functions for special moves
+        function demoCastling() {
+            // Load a castling-ready position on the practice board
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            // White king and rook ready to castle kingside
+            boardState[7][4] = '♔'   // e1
+            boardState[7][7] = '♖'   // h1
+            renderBoard('practiceBoard', boardState)
+            
+            setTimeout(() => {
+                alert("♟️ Castling demo loaded!\n\nDrag the king two squares right (to g1) and the rook will jump over in a real game.\n\nIn this demo you can move them manually to see the final position.")
+            }, 400)
+        }
+        
+        function demoEnPassant() {
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            boardState[3][4] = '♙'   // e4 white pawn
+            boardState[4][5] = '♟'   // f5 black pawn that just moved 2 squares
+            renderBoard('practiceBoard', boardState)
+            alert("♟️ En passant loaded!\n\nThe black pawn just moved two squares (from f7 to f5). Drag the white pawn on e4 diagonally to f5 (en passant capture).")
+        }
+        
+        function demoPromotion() {
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            boardState[1][3] = '♙'   // d7 white pawn ready to promote
+            renderBoard('practiceBoard', boardState)
+            alert("♟️ Promotion demo loaded!\n\nDrag the white pawn from d7 all the way to d8. In a real game you would choose Queen, Rook, Bishop or Knight!")
+        }
+        
+        // Piece demo loaders (clear board and place one piece with highlights)
+        function loadKingDemo() {
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            boardState[4][4] = '♔' // e4
+            renderBoard('practiceBoard', boardState)
+            
+            // Highlight king moves
+            const highlights = [
+                [3,3],[3,4],[3,5],
+                [4,3],      [4,5],
+                [5,3],[5,4],[5,5]
+            ]
+            highlightSquares(highlights)
+            
+            setTimeout(() => alert("♔ King demo\nOne square in any direction.\nHighlighted squares show legal moves."), 300)
+        }
+        
+        function loadQueenDemo() {
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            boardState[4][4] = '♕'
+            renderBoard('practiceBoard', boardState)
+            
+            // Highlight queen rays
+            const highlights = []
+            // horizontal
+            for (let i = 0; i < 8; i++) if (i !== 4) highlights.push([4, i])
+            // vertical
+            for (let i = 0; i < 8; i++) if (i !== 4) highlights.push([i, 4])
+            // diagonal 1
+            for (let i = -4; i <= 4; i++) if (i !== 0) {
+                const r = 4 + i
+                const c = 4 + i
+                if (r >= 0 && r < 8 && c >= 0 && c < 8) highlights.push([r, c])
+            }
+            // diagonal 2
+            for (let i = -4; i <= 4; i++) if (i !== 0) {
+                const r = 4 + i
+                const c = 4 - i
+                if (r >= 0 && r < 8 && c >= 0 && c < 8) highlights.push([r, c])
+            }
+            highlightSquares(highlights)
+            
+            setTimeout(() => alert("♕ Queen demo\nAny number of squares in 8 directions."), 300)
+        }
+        
+        function loadKnightDemo() {
+            boardState = Array(8).fill().map(() => Array(8).fill(null))
+            boardState[4][4] = '♘'
+            renderBoard('practiceBoard', boardState)
+            
+            const highlights = [
+                [2,3],[2,5],[3,2],[3,6],
+                [5,2],[5,6],[6,3],[6,5]
+            ]
+            highlightSquares(highlights)
+            
+            setTimeout(() => alert("♘ Knight demo\nL-shape: 2 in one direction + 1 perpendicular.\nKnights jump over pieces!"), 300)
+        }
+        
+        function highlightSquares(positions) {
+            // Remove old highlights
+            document.querySelectorAll('.square.highlight').forEach(s => s.classList.remove('highlight'))
+            
+            positions.forEach(([row, col]) => {
+                const square = document.querySelector(`#practiceBoard .square[data-row="${row}"][data-col="${col}"]`)
+                if (square) square.classList.add('highlight')
+            })
+            
+            // Auto-remove highlights after 6 seconds
+            setTimeout(() => {
+                document.querySelectorAll('.square.highlight').forEach(s => s.classList.remove('highlight'))
+            }, 6000)
+        }
+        
+        // Quiz data
+        const quizQuestions = [
+            {
+                q: "How many squares are on a chessboard?",
+                options: ["32", "64", "81", "100"],
+                correct: 1
+            },
+            {
+                q: "Which piece can jump over other pieces?",
+                options: ["Rook", "Bishop", "Knight", "Queen"],
+                correct: 2
+            },
+            {
+                q: "What is the most powerful piece?",
+                options: ["King", "Rook", "Queen", "Knight"],
+                correct: 2
+            },
+            {
+                q: "Pawns normally move how many squares forward?",
+                options: ["1", "2", "3", "Any"],
+                correct: 0
+            },
+            {
+                q: "What special move allows the king and rook to move together?",
+                options: ["En passant", "Promotion", "Castling", "Checkmate"],
+                correct: 2
+            },
+            {
+                q: "When a pawn reaches the last rank it must...",
+                options: ["Stay a pawn", "Be removed", "Promote", "Capture the king"],
+                correct: 2
+            },
+            {
+                q: "White always starts on which side of the board?",
+                options: ["Top", "Bottom", "Left", "Right"],
+                correct: 1
+            },
+            {
+                q: "What is the only piece that cannot move backwards?",
+                options: ["King", "Pawn", "Bishop", "Queen"],
+                correct: 1
+            }
+        ]
+        
+        let currentQuestion = 0
+        let score = 0
+        let selectedAnswer = null
+        
+        function startQuiz() {
+            currentQuestion = 0
+            score = 0
+            document.getElementById('quizIntro').style.display = 'none'
+            document.getElementById('quizContent').style.display = 'block'
+            showQuestion()
+        }
+        
+        function showQuestion() {
+            const q = quizQuestions[currentQuestion]
+            document.getElementById('questionText').innerHTML = `<strong>Q${currentQuestion + 1}:</strong> ${q.q}`
+            document.getElementById('qNum').textContent = currentQuestion + 1
+            
+            const container = document.getElementById('optionsContainer')
+            container.innerHTML = ''
+            
+            q.options.forEach((option, index) => {
+                const div = document.createElement('div')
+                div.className = 'option'
+                div.textContent = option
+                div.onclick = () => selectOption(index, div)
+                container.appendChild(div)
+            })
+            
+            document.getElementById('nextBtn').style.display = 'none'
+            selectedAnswer = null
+        }
+        
+        function selectOption(index, element) {
+            // Deselect all
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'))
+            element.classList.add('selected')
+            selectedAnswer = index
+            
+            const q = quizQuestions[currentQuestion]
+            if (index === q.correct) score++
+            
+            // Show next button
+            document.getElementById('nextBtn').style.display = 'block'
+        }
+        
+        function nextQuestion() {
+            currentQuestion++
+            if (currentQuestion >= quizQuestions.length) {
+                showResults()
+            } else {
+                showQuestion()
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none'
+            const results = document.getElementById('quizResults')
+            results.style.display = 'block'
+            
+            const percent = Math.round((score / quizQuestions.length) * 100)
+            document.getElementById('scoreHeader').innerHTML = `${percent}% 🎉`
+            
+            let message = ''
+            if (percent === 100) {
+                message = "Perfect! You are a chess genius. 🏆"
+            } else if (percent >= 75) {
+                message = "Excellent! You’ve mastered the basics."
+            } else if (percent >= 50) {
+                message = "Good job! Keep practicing on the board above."
+            } else {
+                message = "Nice try! Review the pieces section and practice more."
+            }
+            document.getElementById('resultText').innerHTML = message + `<br><br>You got <strong>${score}</strong> out of 8 correct.`
+        }
+        
+        function restartQuiz() {
+            document.getElementById('quizResults').style.display = 'none'
+            document.getElementById('quizIntro').style.display = 'block'
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block'
+        }
+        
+        // Initialize everything when page loads
+        window.onload = function() {
+            // Hero board – simple starting position
+            const heroState = STARTING_POSITION.map(row => [...row])
+            renderBoard('heroBoard', heroState)
+            
+            // Setup board – static starting position
+            renderBoard('setupBoard', STARTING_POSITION)
+            
+            // Practice board – also starts with full position
+            boardState = STARTING_POSITION.map(row => [...row])
+            practiceBoardEl = renderBoard('practiceBoard', boardState)
+            
+            console.log('%c✅ Chess Academy single-file tutorial loaded successfully!', 'background:#b58863;color:#1a1a1a;font-weight:bold;padding:2px 6px;border-radius:4px')
+            console.log('Drag pieces on the practice board. Enjoy learning chess!')
+        }
+    </script>
+</body>
+</html>
